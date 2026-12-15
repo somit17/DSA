@@ -1,21 +1,17 @@
 class Solution:
-    def groupAnagrams(self, strs: List[str]) -> List[List[str]]:
-        
-        hashMap = {}
-        result = []
-
+    def groupAnagrams(self, strs: list[str]) -> list[list[str]]:
+        hashmap = {}
         for word in strs:
             count = [0] * 26
-            for eachChar in word:
-                count[ord(eachChar) - ord('a')]+=1
+            for ch in word:
+                count[ord(ch)-ord('a')]+=1
             key = tuple(count)
-            if key not in hashMap:
-                hashMap[key] = []
-            hashMap[key].append(word)
-
-        for k,v in hashMap.items():
+            if key not in hashmap:
+                hashmap[key] = []
+            hashmap[key].append(word)
+        result = []
+        for k,v in hashmap.items():
             result.append(v)
-
         return result
 
         
