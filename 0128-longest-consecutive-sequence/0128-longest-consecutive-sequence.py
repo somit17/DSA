@@ -1,19 +1,17 @@
 class Solution:
-    def longestConsecutive(self, nums: List[int]) -> int:
+    def longestConsecutive(self, nums: list[int]) -> int:
         if len(nums) == 0:
             return 0
-        hash_map = {} #Boolean represents whether its start or not so by default we kept is True
-        for num in nums:
-            hash_map[num] = True
+        seen = set(nums)
+        count = float('-inf')
+        for num in seen:
+            tempCount = -1
+            if (num - 1) not in seen:
+                tempCount = 0
+                while num in seen:
+                    tempCount+=1
+                    num+=1
+            count = max(count,tempCount)
+        #print(f'COUNT {count}')
+        return count
 
-        for num in nums:
-            if num - 1 in hash_map:
-                hash_map[num] = False
-        max_len = float('-inf')
-        for num in hash_map:
-            if hash_map[num]:
-                length = 1
-                while (num + length) in hash_map:
-                    length+=1
-                max_len = max(max_len,length)
-        return max_len
