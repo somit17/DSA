@@ -3,16 +3,16 @@ class Solution:
         """
         Do not return anything, modify nums in-place instead.
         """
-        l,r = 0,len(nums)-1
-        current = 0
-
-        while current <= r:
-            if nums[current]==0:
-                nums[l],nums[current]=nums[current],nums[l]
-                current+=1
-                l+=1
-            elif nums[current]==1:
+        low,current,high = 0,0,len(nums)-1
+        while current <= high:
+            if nums[current]==2:
+                nums[high],nums[current]=nums[current],nums[high]
+                high-=1
+            elif nums[current]==0:
+                nums[low],nums[current]=nums[current],nums[low]
+                low+=1
                 current+=1
             else:
-                nums[r],nums[current]=nums[current],nums[r]
-                r-=1
+                current+=1
+
+        
