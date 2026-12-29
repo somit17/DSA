@@ -1,18 +1,19 @@
 class Solution:
     def isValid(self, s: str) -> bool:
-        hashmap = {
+        pairs ={
             '}':'{',
             ')':'(',
             ']':'['
         }
         stack = []
-        for symbol in s:
-            if symbol in hashmap:
-                if stack and hashmap[symbol]==stack[-1]:
+        for ch in s:
+            if ch in pairs:
+                if stack and stack[-1]==pairs[ch]:
                     stack.pop()
                 else:
                     return False
             else:
-                stack.append(symbol)
-        return len(stack) == 0
+                stack.append(ch)
+                
+        return len(stack)==0
         
